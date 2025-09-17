@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Buat kamu hehee ^~^ 💕</title>
+  <style>
+    body {
+      margin:0;
+      font-family: "Segoe UI", Arial, sans-serif;
+      background: linear-gradient(135deg,#c0078c,#a6c1ee);
+      color:#222;
+      display:flex;
+      justify-content:center;
+      align-items:center;
+      min-height:100vh;
+    }
+    .card {
+      text-align:center;
+      background:rgba(187, 209, 222, 0.8);
+      padding: 30px;px 20px;
+      border: radius 20px;px;
+      box-shadow:0 8px 30px rgba(137, 208, 4, 0.2);
+      max-width:380px;
+      width:90%;
+    }
+    h1 {
+      font-size:2.5rem;
+      margin-bottom:20px;
+      color:#f60e40;
+    }
+    .cat {
+      width:200px;
+      border-radius:12px;
+      margin-bottom:20px;
+      box-shadow:0 4px 12px rgba(12, 176, 72, 0.2);
+    }
+    .clock {
+      font-size:2rem;
+      font-weight:bold;
+      margin:10px 0;
+    }
+    .date {
+      font-size:1rem;
+      color:#011011;
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h1>I Love You Adeee💖</h1>
+    <img src="farhan.jpg" alt="Inda" class="cat">
+    <div id="clock" class="clock">00:00:00</div>
+    <div id="date" class="date">--</div>
+  </div>
+
+  <script>
+    function pad(n){ return n.toString().padStart(2,"0"); }
+
+    function updateClock(){
+      const now = new Date();
+      const h = pad(now.getHours());
+      const m = pad(now.getMinutes());
+      const s = pad(now.getSeconds());
+      document.getElementById("clock").textContent = `${h}:${m}:${s}`;
+
+      document.getElementById("date").textContent =
+        now.toLocaleDateString("id-ID", { weekday:"long", day:"numeric", month:"long", year:"numeric" });
+    }
+
+    setInterval(updateClock,1000);
+    updateClock();
+  </script>
+</body>
+</html>
